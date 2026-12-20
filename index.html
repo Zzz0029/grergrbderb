@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!--@head-->
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<main id="top">
+  <section id="sequence" aria-label="Cara saya bekerja">
+    <div class="stage">
+      <canvas id="scene" aria-hidden="true"></canvas>
+      <div class="labels" id="labels" aria-hidden="true"></div>
+
+      <div class="steps">
+        <div class="wrap">
+          <div class="step intro" data-range="0,0.13">
+            <h1 class="eyebrow r"><span class="cell"></span>Riski Permana · Bug hunter · Phoenix Cysec</h1>
+            <p class="display">Saya menemukan vulnerability yang terlewat di aplikasi web Anda</p>
+            <p class="sub r">Saya memetakan attack surface, men-trace setiap request, lalu menulis report yang bisa direproduksi dan di-fix tim Anda. Masuk hall of fame NASA, WHO, UNESCO, Nokia dan Siemens.</p>
+            <div class="actions r">
+              <a href="#recognition" class="btn btn-primary">Lihat hall of fame</a>
+              <a href="#contact" class="btn btn-secondary">Hubungi saya</a>
+            </div>
+          </div>
+
+          <div class="step" data-range="0.17,0.35">
+            <div class="step-num num r">01 / 04</div>
+            <h2>Petakan attack surface</h2>
+            <p class="r">Subdomain, endpoint, role, dan fitur lama yang terlupakan. Seluruh attack surface dipetakan dulu sebelum testing dimulai.</p>
+            <div class="readout r"><div><b class="num" data-count="37">0</b><span>subdomain</span></div><div><b class="num" data-count="148">0</b><span>endpoint</span></div><div><b class="num" data-count="4">0</b><span>role</span></div></div>
+          </div>
+
+          <div class="step" data-range="0.38,0.55">
+            <div class="step-num num r">02 / 04</div>
+            <h2>Trace satu request</h2>
+            <p class="r">Ratusan request dikirim, satu yang di-trace sampai tuntas. Di mana header dipercaya begitu saja, di mana ID diteruskan, di mana seharusnya ada validasi.</p>
+            <pre class="req r"><span class="ln"><span class="m">GET</span> /billing/invoices/<span class="hl">48213</span>/export</span><span class="ln">Host: billing.example.com</span><span class="ln">Cookie: session=…a91f</span><span class="ln"><span class="m">200 OK</span>  application/pdf</span></pre>
+          </div>
+
+          <div class="step" data-range="0.58,0.74">
+            <div class="step-num num r">03 / 04</div>
+            <h2>Temukan vulnerability-nya</h2>
+            <p class="r">Ganti ID-nya, dan server mengembalikan invoice milik user lain. Authorization dicek di halaman, tapi tidak di endpoint export.</p>
+            <div class="tag r"><span class="cell"></span>Broken access control · endpoint export</div>
+          </div>
+
+          <div class="step" data-range="0.78,1.01">
+            <div class="step-num num r">04 / 04</div>
+            <h2>Tulis report-nya</h2>
+            <article class="report r">
+              <div class="report-head"><span>Contoh report</span><span class="num">CVSS 3.1 · 6.5</span></div>
+              <h3>IDOR pada endpoint export invoice</h3>
+              <dl>
+                <dt>Severity</dt><dd class="sev"><span class="cell"></span>Medium</dd>
+                <dt>Endpoint</dt><dd><code>/billing/invoices/{id}/export</code></dd>
+                <dt>Fix</dt><dd>Validasi ownership invoice terhadap session di setiap export</dd>
+              </dl>
+              <ol>
+                <li>Login sebagai user A, lalu export invoice apa saja</li>
+                <li>Ganti ID dengan invoice milik user B</li>
+                <li>PDF milik user B dikembalikan dengan status 200</li>
+              </ol>
+            </article>
+          </div>
+        </div>
+      </div>
+
+      <div class="rail" aria-hidden="true">
+        <div class="wrap">
+          <span data-i="1"><i></i>01 <b>Recon</b></span>
+          <span data-i="2"><i></i>02 <b>Trace</b></span>
+          <span data-i="3"><i></i>03 <b>Exploit</b></span>
+          <span data-i="4"><i></i>04 <b>Report</b></span>
+        </div>
+      </div>
+      <div class="hint" id="hint">Scroll untuk mengikuti request</div>
+    </div>
+  </section>
+
+  <section class="block about" id="about">
+    <div class="wrap about-grid">
+      <div class="badge-wrap rv">
+        <figure class="badge" id="badge">
+          <div class="badge-top">
+            <span class="mark" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i class="hit"></i><i></i><i></i><i></i></span>
+            <span>Phoenix Cysec</span>
+            <span>Researcher</span>
+          </div>
+          <div class="badge-photo">
+            <img src="/img/riski-permana.webp" srcset="/img/riski-permana-sm.webp 480w, /img/riski-permana.webp 853w" sizes="(max-width: 960px) 80vw, 400px" width="853" height="1280" alt="Riski Permana memakai jas hitam dan dasi" loading="lazy" decoding="async">
+            <span class="badge-scan" aria-hidden="true"></span>
+            <span class="corner tl" aria-hidden="true"></span><span class="corner tr" aria-hidden="true"></span><span class="corner bl" aria-hidden="true"></span><span class="corner br" aria-hidden="true"></span>
+          </div>
+          <figcaption class="badge-body">
+            <b>Riski Permana</b>
+            <span>Bug hunter · CO Phoenix Cysec</span>
+          </figcaption>
+        </figure>
+      </div>
+      <div class="about-copy">
+        <span class="label">Tentang saya</span>
+        <h2>Halo, saya Riski Permana</h2>
+        <p>Bug hunter dan security researcher yang suka membongkar cara kerja aplikasi. Saya fokus mencari vulnerability di web application, terutama access control, authentication, dan business logic yang sering terlewat saat development.</p>
+        <p>Setiap temuan saya laporkan lewat program responsible disclosure, lengkap dengan langkah reproduksi dan rekomendasi fix. Report saya sudah divalidasi dan masuk hall of fame NASA, WHO, UNESCO, Nokia, CERT-EU, Siemens, BT dan organisasi lainnya. Di 2026 saya meraih juara 1 LKS Provinsi Lampung dan melaju sebagai finalis LKS Nasional.</p>
+        <dl class="facts">
+          <div><dt>Role</dt><dd>Bug hunter, CO Phoenix Cysec</dd></div>
+          <div><dt>Fokus</dt><dd>Web application security</dd></div>
+          <div><dt>Hall of fame</dt><dd><b class="num" id="about-hof" data-count="<!--@hofCount-->"><!--@hofCount--></b> organisasi</dd></div>
+          <div><dt>Prestasi</dt><dd>Juara 1 LKS Provinsi Lampung 2026</dd></div>
+        </dl>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="focus">
+    <div class="wrap focus">
+      <div>
+        <span class="label">Focus</span>
+        <h2 class="title">Yang saya test</h2>
+      </div>
+      <ul id="focus-list"><!--@focus--></ul>
+    </div>
+  </section>
+
+  <section class="block" id="recognition">
+    <div class="wrap">
+      <div class="block-head">
+        <div><span class="label">Hall of Fame</span><h2>Hall of fame dan acknowledgement</h2></div>
+        <p>Organisasi yang sudah memvalidasi dan mencantumkan report saya lewat program responsible disclosure mereka. Detail vulnerability tetap dirahasiakan sesuai policy masing-masing program.</p>
+      </div>
+      <div class="stats" id="stats"><!--@stats--></div>
+      <table class="table">
+        <thead><tr><th>Organisasi</th><th>Recognition</th><th>Tahun</th><th>Sumber</th></tr></thead>
+        <tbody id="rows"><!--@recognition--></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="block" id="achievements">
+    <div class="wrap">
+      <div class="block-head">
+        <div><span class="label">Prestasi</span><h2>Kompetisi dan sertifikasi</h2></div>
+        <p>Hasil lomba keahlian dan sertifikasi offensive security yang saya ambil di awal 2026.</p>
+      </div>
+      <div class="ach-grid">
+        <div class="ach-col"><h3 class="ach-title">Kompetisi</h3><ul class="ach-list" id="competitions"><!--@competitions--></ul></div>
+        <div class="ach-col"><h3 class="ach-title">Sertifikasi profesional</h3><ul class="ach-list" id="certs"><!--@certifications--></ul></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="block" id="contact">
+    <div class="wrap contact">
+      <div>
+        <span class="label">Contact</span>
+        <h2>Punya program bug bounty atau mau launching produk baru</h2>
+        <p class="r">Kirim scope-nya, nanti saya balas dengan rencana testing untuk target Anda.</p>
+        <div class="actions"><!--@contact--></div>
+      </div>
+      <ul class="handles" id="handles"><!--@handles--></ul>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="wordmark" aria-hidden="true">Riski Permana</div>
+    <div class="foot-row"><span>© 2026 Riski Permana</span><span>Testing sesuai scope, report secara privat</span></div>
+  </div>
+</footer>
+
+<script type="module" src="/src/main.ts"></script>
+</body>
+</html>
